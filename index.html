@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A dark 3D browser toolkit for local card format validation, proxy list cleaning, hashing, encoding, JSON formatting, and password generation."
+    >
+    <title>BlackOps Toolkit | 3D Browser Tools</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <canvas id="space-canvas" aria-hidden="true"></canvas>
+    <div class="orb orb-one" aria-hidden="true"></div>
+    <div class="orb orb-two" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="BlackOps Toolkit home">
+        <span class="brand-mark">BT</span>
+        <span>
+          <strong>BlackOps</strong>
+          <small>Browser Toolkit</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#card-tool">Card</a>
+        <a href="#proxy-tool">Proxy</a>
+        <a href="#utilities">Utilities</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">Private browser-side utilities</p>
+          <h1>3D black toolkit for quick checks, cleanup, and conversions.</h1>
+          <p class="hero-text">
+            Validate card number formatting locally, clean proxy lists, hash text,
+            format JSON, generate strong passwords, and encode data without a backend.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#tools">Open tools</a>
+            <a class="button button-ghost" href="#safety">Safety notes</a>
+          </div>
+        </div>
+
+        <div class="hero-card tilt-card" aria-label="Toolkit status display">
+          <div class="terminal-topbar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="terminal-body">
+            <p><span class="prompt">$</span> boot toolkit --mode local</p>
+            <p class="terminal-line success">canvas_3d_background: online</p>
+            <p class="terminal-line">card_validator: luhn + brand + length</p>
+            <p class="terminal-line">proxy_checker: format + dedupe + export</p>
+            <p class="terminal-line success">network_uploads: disabled</p>
+          </div>
+          <div class="status-ring" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats section-shell" aria-label="Toolkit highlights">
+        <article>
+          <strong>0</strong>
+          <span>server uploads</span>
+        </article>
+        <article>
+          <strong>8</strong>
+          <span>browser utilities</span>
+        </article>
+        <article>
+          <strong>3D</strong>
+          <span>animated background</span>
+        </article>
+      </section>
+
+      <section id="safety" class="safety-note section-shell">
+        <div>
+          <p class="eyebrow">Responsible design</p>
+          <h2>Local validation, not live financial checking.</h2>
+        </div>
+        <p>
+          The card tool only checks number structure with the Luhn algorithm, common
+          brand patterns, and expected lengths. It does not authorize, charge, verify
+          ownership, bypass protections, or send card data anywhere.
+        </p>
+      </section>
+
+      <section id="tools" class="tools-grid section-shell">
+        <article id="card-tool" class="tool-card wide-card">
+          <div class="tool-header">
+            <div>
+              <p class="eyebrow">Safe card tool</p>
+              <h2>Card format validator</h2>
+            </div>
+            <span class="badge">Local only</span>
+          </div>
+          <p class="tool-description">
+            Paste a test card number or sample digits to check formatting. Real card
+            data should not be entered into websites unless they are trusted payment forms.
+          </p>
+          <label for="card-number">Card number</label>
+          <div class="input-row">
+            <input
+              id="card-number"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="4242 4242 4242 4242"
+              maxlength="23"
+            >
+            <button id="validate-card" class="button button-primary" type="button">Validate</button>
+          </div>
+          <div class="result-grid" aria-live="polite">
+            <div>
+              <span>Brand</span>
+              <strong id="card-brand">Unknown</strong>
+            </div>
+            <div>
+              <span>Length</span>
+              <strong id="card-length">0 digits</strong>
+            </div>
+            <div>
+              <span>Luhn</span>
+              <strong id="card-luhn">Waiting</strong>
+            </div>
+            <div>
+              <span>Status</span>
+              <strong id="card-status">Ready</strong>
+            </div>
+          </div>
+          <p id="card-message" class="message">Enter sample digits to run a local structure check.</p>
+        </article>
+
+        <article id="proxy-tool" class="tool-card wide-card">
+          <div class="tool-header">
+            <div>
+              <p class="eyebrow">Proxy utility</p>
+              <h2>Proxy list checker</h2>
+            </div>
+            <span class="badge">Format + dedupe</span>
+          </div>
+          <p class="tool-description">
+            Validate common proxy formats such as host:port and user:pass@host:port.
+            Browser pages cannot connect through arbitrary proxies, so this checks syntax,
+            ports, duplicates, and export quality.
+          </p>
+          <label for="proxy-input">Proxy list</label>
+          <textarea
+            id="proxy-input"
+            rows="8"
+            spellcheck="false"
+            placeholder="127.0.0.1:8080&#10;user:pass@proxy.example.com:3128"
+          ></textarea>
+          <div class="tool-actions">
+            <button id="check-proxies" class="button button-primary" type="button">Check list</button>
+            <button id="copy-proxies" class="button button-ghost" type="button">Copy valid</button>
+            <button id="clear-proxies" class="button button-ghost" type="button">Clear</button>
+          </div>
+          <div class="result-grid proxy-results" aria-live="polite">
+            <div>
+              <span>Valid</span>
+              <strong id="proxy-valid-count">0</strong>
+            </div>
+            <div>
+              <span>Invalid</span>
+              <strong id="proxy-invalid-count">0</strong>
+            </div>
+            <div>
+              <span>Duplicates</span>
+              <strong id="proxy-duplicate-count">0</strong>
+            </div>
+          </div>
+          <div class="split-output">
+            <div>
+              <h3>Valid proxies</h3>
+              <pre id="valid-proxies">No valid proxies yet.</pre>
+            </div>
+            <div>
+              <h3>Issues</h3>
+              <pre id="invalid-proxies">No issues yet.</pre>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="utilities" class="utilities section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Other tools</p>
+          <h2>Fast utilities for everyday operations.</h2>
+        </div>
+
+        <div class="utility-grid">
+          <article class="tool-card">
+            <div class="tool-header">
+              <h3>Password generator</h3>
+              <span class="badge">Crypto random</span>
+            </div>
+            <label for="password-length">Length</label>
+            <input id="password-length" type="number" min="8" max="64" value="20">
+            <button id="generate-password" class="button button-primary" type="button">Generate</button>
+            <pre id="password-output">Click generate.</pre>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-header">
+              <h3>SHA-256 hash</h3>
+              <span class="badge">Web Crypto</span>
+            </div>
+            <label for="hash-input">Text</label>
+            <textarea id="hash-input" rows="5" spellcheck="false" placeholder="Text to hash"></textarea>
+            <button id="hash-text" class="button button-primary" type="button">Hash</button>
+            <pre id="hash-output">Hash output appears here.</pre>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-header">
+              <h3>Base64 encoder</h3>
+              <span class="badge">Encode/decode</span>
+            </div>
+            <label for="base64-input">Text</label>
+            <textarea id="base64-input" rows="5" spellcheck="false" placeholder="Text or Base64"></textarea>
+            <div class="tool-actions compact-actions">
+              <button id="encode-base64" class="button button-primary" type="button">Encode</button>
+              <button id="decode-base64" class="button button-ghost" type="button">Decode</button>
+            </div>
+            <pre id="base64-output">Output appears here.</pre>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-header">
+              <h3>JSON formatter</h3>
+              <span class="badge">Prettify</span>
+            </div>
+            <label for="json-input">JSON</label>
+            <textarea id="json-input" rows="5" spellcheck="false" placeholder='{"status":"ok"}'></textarea>
+            <button id="format-json" class="button button-primary" type="button">Format</button>
+            <pre id="json-output">Formatted JSON appears here.</pre>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-header">
+              <h3>UUID generator</h3>
+              <span class="badge">v4</span>
+            </div>
+            <p class="tool-description">Generate browser-side UUIDs for tests, request IDs, or mock records.</p>
+            <button id="generate-uuid" class="button button-primary" type="button">Generate UUID</button>
+            <pre id="uuid-output">Click generate.</pre>
+          </article>
+
+          <article class="tool-card">
+            <div class="tool-header">
+              <h3>Timestamp converter</h3>
+              <span class="badge">Unix</span>
+            </div>
+            <label for="timestamp-input">Unix timestamp</label>
+            <input id="timestamp-input" type="number" placeholder="1719000000">
+            <button id="convert-timestamp" class="button button-primary" type="button">Convert</button>
+            <pre id="timestamp-output">Converted time appears here.</pre>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="faq section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">FAQ</p>
+          <h2>How the checks work.</h2>
+        </div>
+        <details open>
+          <summary>Does the card tool check if a card is live?</summary>
+          <p>No. It only checks structure locally with Luhn, length, and brand patterns.</p>
+        </details>
+        <details>
+          <summary>Can the proxy checker test connectivity?</summary>
+          <p>
+            Not from a static browser page. It validates formatting, port ranges, and
+            duplicates so lists are cleaner before use in legitimate systems.
+          </p>
+        </details>
+        <details>
+          <summary>Is my data uploaded?</summary>
+          <p>
+            No backend is included. The tools run in your browser, and the page does not
+            send your inputs to a server.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>BlackOps Toolkit - private browser utilities on a black 3D interface.</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
